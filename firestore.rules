@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada diagnóstico pertenece a su autor (ownerUid).
+    match /diagnosticos/{docId} {
+      allow create: if request.auth != null && request.resource.data.ownerUid == request.auth.uid;
+      allow read, update, delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}
